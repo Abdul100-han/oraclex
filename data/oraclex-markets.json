@@ -59,6 +59,62 @@
         "maxConfidenceBps": 100
       },
       "rulesHash": "f30380b9de538ffe6a4e8d57ebe6a00822f77cc3749bda5dc3e0b221e80ec649"
+    },
+    {
+      "id": "133486514337378",
+      "marketPda": "6jvnA8uwFemZHsSNVZ9sKnk6xstR2Yxfa8r3oiNneKfo",
+      "marketId": "133486514337378",
+      "yesMint": "7hyGreig953rb5m6E6oYHzXRQv2L91WBavCybU9VsYeB",
+      "noMint": "4ATnT8aDtKYnbLQH2wvCe6vUZTizop1WTJnRg5tYPF7C",
+      "vault": "2KS5tnww5jLiMDmkZbhgRTsovXRZSXfFw8Za1HjXhp6v",
+      "authority": "2Z9A7erxBNcFPCRBv3LheYpPnfU6y3bDnfiaeUujY2Kc",
+      "onChainName": "OX SOL/USD > $58.52 @ 2026-12-06 05:27Z",
+      "initialPriceBps": 5000,
+      "seedLiquidityMicroUsdc": "50000000",
+      "createdAt": "2026-12-06T05:17:02.952Z",
+      "createTx": "3Aw2q6cEBhQSr9Ttf7M5cyDFuEUAgUanu4nwQAf9VercssN5UfitSzZq7CNUq52C5LSs9rX1RMAfu6ajjJ6emHFH",
+      "rules": {
+        "question": "Will Pyth SOL/USD be > $58.52 at 2026-12-06 05:27Z?",
+        "asset": "SOL_USD",
+        "feedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+        "priceAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+        "exponent": -8,
+        "targetTimestamp": 1796534820,
+        "observationWindowSeconds": 120,
+        "comparator": "gt",
+        "thresholdPriceScaled": "5852000000",
+        "maxStalenessSeconds": 120,
+        "maxConfidenceBps": 100
+      },
+      "rulesHash": "1c5587acc4873bf97fd390fa5c4e7fb701801d603e7b804ef3d5dd097f0f5bba"
+    },
+    {
+      "id": "171036390941564",
+      "marketPda": "BSPGX6uai7zEQmu812sNgUVkNArEwVdizxij6wGWye6c",
+      "marketId": "171036390941564",
+      "yesMint": "y9y6K5FcJGxmNa64NKBMYXuysBkS8URkdcitYbCk64T",
+      "noMint": "26b8j7eGrybHAykG6KpQdwz5fonHDjDLSBaL3ZMtVa6W",
+      "vault": "4gDZZ93etAMfvet11eA5raiEyNtXP8CQz6yS6ZWZyS9Z",
+      "authority": "2Z9A7erxBNcFPCRBv3LheYpPnfU6y3bDnfiaeUujY2Kc",
+      "onChainName": "OX BTC/USD ≥ $43752 @ 2026-12-13 06:00Z",
+      "initialPriceBps": 5000,
+      "seedLiquidityMicroUsdc": "50000000",
+      "createdAt": "2026-12-06T05:17:10.938Z",
+      "createTx": "vQFSmPZEGQzNm5ZdCx4CAeLZWxnvuhdGbU2omMLNu6AEg73w7xNkd8fzUjY6xfS2FyrdT6tfs1Y8JiSV8wFKwAs",
+      "rules": {
+        "question": "Will Pyth BTC/USD be ≥ $43752 at 2026-12-13 06:00Z?",
+        "asset": "BTC_USD",
+        "feedId": "e62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+        "priceAccount": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
+        "exponent": -8,
+        "targetTimestamp": 1797141600,
+        "observationWindowSeconds": 300,
+        "comparator": "gte",
+        "thresholdPriceScaled": "4375200000000",
+        "maxStalenessSeconds": 120,
+        "maxConfidenceBps": 100
+      },
+      "rulesHash": "e6e537a5ff16a2de1c8d9c47cf400cdbf7a727ac8f888ef364156a5cbeea4d55"
     }
   ]
 }
