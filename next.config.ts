@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // API routes read the ORACLEX market registry from disk at request time.
+  outputFileTracingIncludes: {
+    "/api/**": ["./data/oraclex-markets.json"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

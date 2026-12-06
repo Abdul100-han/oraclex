@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "recon": "tsx scripts/recon-verify.ts"
+    "typecheck": "next typegen && tsc --noEmit",
+    "recon": "tsx scripts/recon-verify.ts",
+    "test:predict": "tsx scripts/test-predict-flow.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",
@@ -16,6 +17,7 @@
     "@pythnetwork/pyth-solana-receiver": "^0.17.0",
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "1.99.0",
+    "bs58": "^6.0.0",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "react": "19.3.1",

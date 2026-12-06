@@ -35,7 +35,7 @@ import {
   USDC_DECIMALS,
 } from "../src/config/network";
 import {
-  FEEDS,
+  FEED_LIST as FEEDS,
   PYTH_PUSH_ORACLE_PROGRAM_ID,
   PYTH_RECEIVER_PROGRAM_ID,
   PYTH_SPONSORED_SHARD_ID,
@@ -342,16 +342,16 @@ async function main(): Promise<void> {
   });
   await step("Pyth push feed accounts", async () => {
     const pushProgram = new PublicKey(PYTH_PUSH_ORACLE_PROGRAM_ID);
-    const addrs = FEEDS.map((f) => getPriceFeedAccountForProgram(PYTH_SPONSORED_SHARD_ID, f.coreFeedId, pushProgram));
+    const addrs = FEEDS.map((f) => getPriceFeedAccountForProgram(PYTH_SPONSORED_SHARD_ID, f.feedId, pushProgram));
     const infos = await connection.getMultipleAccountsInfo(addrs);
     const nowS = BigInt(Math.floor(Date.now() / 1000));
     FEEDS.forEach((f, i) => {
       const info = infos[i];
       const where = addrs[i].toBase58();
       report(
-        where === f.devnetPushAccount ? "PASS" : "FAIL",
-        `${f.symbol} derived PDA == feeds.ts devnetPushAccount`,
-        where === f.devnetPushAccount ? where : `derived ${where} != config ${f.devnetPushAccount}`,
+        where === f.devnetPriceAccount ? "PASS" : "FAIL",
+        `${f.symbol} derived PDA == feeds.ts devnetPriceAccount`,
+        where === f.devnetPriceAccount ? where : `derived ${where} != config ${f.devnetPriceAccount}`,
       );
       if (!info) {
         report("FAIL", `${f.symbol} push account`, `${where} NOT FOUND on devnet`);
@@ -359,12 +359,12 @@ async function main(): Promise<void> {
       }
       const d = decodePriceUpdateV2(info.data);
       const age = nowS - d.publishTime;
-      const ok = d.feedId === f.coreFeedId && d.exponent === f.exponent;
-      report(ok ? "PASS" : "FAIL", `${f.symbol} push account`, `${where} owner=${info.owner.toBase58()} feedId match=${d.feedId === f.coreFeedId} exponent=${d.exponent}`);
+      const ok = d.feedId === f.feedId && d.exponent === f.exponent;
+      report(ok ? "PASS" : "FAIL", `${f.symbol} push account`, `${where} owner=${info.owner.toBase58()} feedId match=${d.feedId === f.feedId} exponent=${d.exponent}`);
       report(
-        age <= BigInt(f.maxStalenessSecs) ? "PASS" : "WARN",
+        age <= BigInt(f.maxStalenessSeconds) ? "PASS" : "WARN",
         `${f.symbol} freshness`,
-        `price=${pythToNumber(d.price, d.exponent)} conf=±${pythToNumber(d.conf, d.exponent)} publishTime=${d.publishTime} (unix s) age=${age}s maxStaleness=${f.maxStalenessSecs}s verification=${d.verificationLevel} postedSlot=${d.postedSlot}`,
+        `price=${pythToNumber(d.price, d.exponent)} conf=±${pythToNumber(d.conf, d.exponent)} publishTime=${d.publishTime} (unix s) age=${age}s maxStaleness=${f.maxStalenessSeconds}s verification=${d.verificationLevel} postedSlot=${d.postedSlot}`,
       );
     });
   });

@@ -45,3 +45,7 @@ devnet-wallet.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+*.keypair.json
+*keypair*.json
+*.secret.json
+.env.local
