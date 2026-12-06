@@ -1,0 +1,15 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  # Native accelerators / postinstall checks are optional; pure-JS fallbacks are used.
+  bigint-buffer: false
+  bufferutil: false
+  utf-8-validate: false
+  protobufjs: false
+  # tsx (scripts) relies on esbuild's platform binary package; postinstall only validates it.
+  esbuild: false
+
+# @pm-amm/sdk docs: "Two copies of @solana/web3.js break PublicKey instanceof".
+# jito-ts (via @pythnetwork/solana-utils) pins web3.js 1.77.4; force a single 1.x copy.
+overrides:
+  "@solana/web3.js": "1.99.0"
