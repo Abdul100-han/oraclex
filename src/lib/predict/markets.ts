@@ -21,6 +21,7 @@ import { z } from "zod";
 
 import { FEED_KEYS, FEEDS, PYTH_EXPONENT } from "@/config/feeds";
 import { CLUSTER, DEVNET_USDC_MINT, PREDICT_PROGRAM_ID } from "@/config/network";
+import type { EngineRules } from "@/lib/oracle/engine";
 import { marketState } from "@/lib/pm-amm/pm-amm-helpers";
 
 /** Statically scoped to data/ so Next's file tracing includes only this file. */
@@ -42,9 +43,10 @@ export type Comparator = (typeof COMPARATORS)[number];
 
 /**
  * Immutable resolution rules (consumed by the Phase 2 resolver).
- * Semantics: the market resolves YES iff a Pyth price for `feedId`, published
- * in [targetTimestamp, targetTimestamp + observationWindowSeconds], that is no
- * older than `maxStalenessSeconds` when read and whose conf/price ≤
+ * Semantics (implemented by src/lib/oracle/engine.ts): the market resolves YES iff
+ * the first valid Pyth Receiver observation for `feedId` with publishTime in
+ * [targetTimestamp − preWindowSeconds, targetTimestamp + observationWindowSeconds],
+ * no older than `maxStalenessSeconds` when observed and with conf/price ≤
  * `maxConfidenceBps`, satisfies `price <comparator> thresholdPriceScaled`.
  */
 export const ResolutionRulesSchema = z
@@ -56,7 +58,13 @@ export const ResolutionRulesSchema = z
     exponent: z.literal(PYTH_EXPONENT),
     /** Unix seconds. Equals the on-chain market `endTs` (trading stops at the target). */
     targetTimestamp: z.number().int().positive(),
+    /** POST-target window (seconds): evidence publishTime ≤ targetTimestamp + this. */
     observationWindowSeconds: z.number().int().min(1).max(86_400),
+    /**
+     * Optional PRE-target window (seconds): evidence publishTime ≥ targetTimestamp − this.
+     * Absent = 0. Optional so rulesHash of entries created before this field stays valid.
+     */
+    preWindowSeconds: z.number().int().min(0).max(3_600).optional(),
     comparator: z.enum(COMPARATORS),
     /** Price mantissa at `exponent` (e.g. "5713969852" = $57.13969852). */
     thresholdPriceScaled: DecimalBigint,
@@ -114,6 +122,23 @@ export const RegistrySchema = z
     });
   });
 export type Registry = z.infer<typeof RegistrySchema>;
+
+/** Registry rules → engine rules (explicit pre/post windows). */
+export function engineRulesFrom(r: ResolutionRules): EngineRules {
+  return {
+    asset: r.asset,
+    feedId: r.feedId,
+    priceAccount: r.priceAccount,
+    exponent: r.exponent,
+    targetTimestamp: r.targetTimestamp,
+    preWindowSeconds: r.preWindowSeconds ?? 0,
+    postWindowSeconds: r.observationWindowSeconds,
+    comparator: r.comparator,
+    thresholdPriceScaled: r.thresholdPriceScaled,
+    maxStalenessSeconds: r.maxStalenessSeconds,
+    maxConfidenceBps: r.maxConfidenceBps,
+  };
+}
 
 // ───────────────────────────── hashing ─────────────────────────────
 

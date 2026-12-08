@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "network": "devnet",
+  "resolutions": {
+    "133486514337378": {
+      "marketId": "133486514337378",
+      "marketPda": "6jvnA8uwFemZHsSNVZ9sKnk6xstR2Yxfa8r3oiNneKfo",
+      "rulesHash": "1c5587acc4873bf97fd390fa5c4e7fb701801d603e7b804ef3d5dd097f0f5bba",
+      "stage": "market_claimable",
+      "updatedAt": "2026-12-06T05:32:33.131Z",
+      "history": [
+        {
+          "stage": "pending_evidence",
+          "at": "2026-12-06T05:32:28.548Z",
+          "note": "record created"
+        },
+        {
+          "stage": "oracle_evidence_verified",
+          "at": "2026-12-06T05:32:28.548Z",
+          "note": "evidence verified: outcome YES (publishTime 1796534837, slot 529997923)"
+        },
+        {
+          "stage": "settlement_submitted",
+          "at": "2026-12-06T05:32:30.014Z",
+          "note": "resolveMarket(yes) signed: 3bP76GDV82NmUapntsfLg39VTcvbj3kYaE1qtviN6BCQ5Cu28ZeHus7t7QMuTTgUPTQ9JZApU7iEc6YzrJpBRBvP"
+        },
+        {
+          "stage": "settlement_confirmed",
+          "at": "2026-12-06T05:32:32.818Z",
+          "note": "confirmed (finalized) at slot 529999209"
+        },
+        {
+          "stage": "market_claimable",
+          "at": "2026-12-06T05:32:33.131Z",
+          "note": "on-chain market resolved with matching winning side; winners can claim"
+        }
+      ],
+      "attempts": 1,
+      "lastAttempt": {
+        "at": "2026-12-06T05:32:28.548Z",
+        "snapshot": {
+          "source": "pyth_receiver_onchain",
+          "feedKey": "SOL_USD",
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+          "dataBase64": "IvEjY51+9M1gMUcENA3t3zcf1CRyFI8kjp0abRpesqw6zYt/1dayQwHvDYtv2izrpB2hXUCV0do5Kg0vjtDGx7wPTPrIwoC1baQCA18BAAAA+AEfAAAAAAD4////NfIUawAAAAA08hRrAAAAANAejl4BAAAAwowgAAAAAABeIJcfAAAAAAA=",
+          "slot": 529997923,
+          "observedAt": 1796534841,
+          "observedAtSource": "block_time",
+          "serverClock": 1796534841
+        },
+        "result": {
+          "window": {
+            "start": "1796534820",
+            "end": "1796534940"
+          },
+          "evaluatedAt": 1796535148,
+          "status": "oracle_evidence_verified",
+          "outcome": "yes",
+          "rejectionReason": null,
+          "checks": [
+            {
+              "id": "not_duplicate",
+              "result": "pass",
+              "detail": "no prior evidence"
+            },
+            {
+              "id": "evidence_present",
+              "result": "pass",
+              "detail": "snapshot of 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE at slot 529997923"
+            },
+            {
+              "id": "feed_matches_rules",
+              "result": "pass",
+              "detail": "snapshot feed SOL_USD, rules asset SOL_USD"
+            },
+            {
+              "id": "account_matches_rules",
+              "result": "pass",
+              "detail": "snapshot 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, rules 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, verified 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+            },
+            {
+              "id": "owner_is_pyth_receiver",
+              "result": "pass",
+              "detail": "owner rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+            },
+            {
+              "id": "decodable_price_update_v2",
+              "result": "pass",
+              "detail": "PriceUpdateV2 decoded"
+            },
+            {
+              "id": "verification_level_full",
+              "result": "pass",
+              "detail": "verificationLevel {\"kind\":\"Full\"}"
+            },
+            {
+              "id": "feed_id_exact",
+              "result": "pass",
+              "detail": "account feedId ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d"
+            },
+            {
+              "id": "exponent_matches",
+              "result": "pass",
+              "detail": "exponent -8, expected -8"
+            },
+            {
+              "id": "price_positive",
+              "result": "pass",
+              "detail": "price 5889000100"
+            },
+            {
+              "id": "publish_time_not_future",
+              "result": "pass",
+              "detail": "publishTime 1796534837, observedAt 1796534841 (+15s skew)"
+            },
+            {
+              "id": "within_observation_window",
+              "result": "pass",
+              "detail": "publishTime 1796534837 ∈ [1796534820, 1796534940]"
+            },
+            {
+              "id": "within_staleness",
+              "result": "pass",
+              "detail": "observedAt − publishTime = 4s, max 120s"
+            },
+            {
+              "id": "confidence_within_bps",
+              "result": "pass",
+              "detail": "conf×10000 = 20321200000 vs price×maxBps = 588900010000"
+            },
+            {
+              "id": "outcome",
+              "result": "pass",
+              "detail": "price 5889000100e-8 GT 5852000000e-8 → YES"
+            }
+          ],
+          "observation": {
+            "writeAuthority": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+            "verificationLevel": {
+              "kind": "Full"
+            },
+            "feedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+            "price": "5889000100",
+            "conf": "2032120",
+            "exponent": -8,
+            "publishTime": "1796534837",
+            "prevPublishTime": "1796534836",
+            "emaPrice": "5881339600",
+            "emaConf": "2133186",
+            "postedSlot": "529997918"
+          },
+          "comparison": {
+            "comparator": "GT",
+            "price": "5889000100",
+            "priceExponent": -8,
+            "threshold": "5852000000",
+            "thresholdExponent": -8,
+            "holds": true
+          }
+        }
+      },
+      "evidence": {
+        "recordedAt": "2026-12-06T05:32:28.548Z",
+        "evidenceHash": "806950d90fac5c143168b97038c78dfbf8bfdc746f8c5393f3f47c5b82d3a851",
+        "outcome": "yes",
+        "snapshot": {
+          "source": "pyth_receiver_onchain",
+          "feedKey": "SOL_USD",
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+          "dataBase64": "IvEjY51+9M1gMUcENA3t3zcf1CRyFI8kjp0abRpesqw6zYt/1dayQwHvDYtv2izrpB2hXUCV0do5Kg0vjtDGx7wPTPrIwoC1baQCA18BAAAA+AEfAAAAAAD4////NfIUawAAAAA08hRrAAAAANAejl4BAAAAwowgAAAAAABeIJcfAAAAAAA=",
+          "slot": 529997923,
+          "observedAt": 1796534841,
+          "observedAtSource": "block_time",
+          "serverClock": 1796534841
+        },
+        "result": {
+          "window": {
+            "start": "1796534820",
+            "end": "1796534940"
+          },
+          "evaluatedAt": 1796535148,
+          "status": "oracle_evidence_verified",
+          "outcome": "yes",
+          "rejectionReason": null,
+          "checks": [
+            {
+              "id": "not_duplicate",
+              "result": "pass",
+              "detail": "no prior evidence"
+            },
+            {
+              "id": "evidence_present",
+              "result": "pass",
+              "detail": "snapshot of 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE at slot 529997923"
+            },
+            {
+              "id": "feed_matches_rules",
+              "result": "pass",
+              "detail": "snapshot feed SOL_USD, rules asset SOL_USD"
+            },
+            {
+              "id": "account_matches_rules",
+              "result": "pass",
+              "detail": "snapshot 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, rules 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, verified 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+            },
+            {
+              "id": "owner_is_pyth_receiver",
+              "result": "pass",
+              "detail": "owner rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+            },
+            {
+              "id": "decodable_price_update_v2",
+              "result": "pass",
+              "detail": "PriceUpdateV2 decoded"
+            },
+            {
+              "id": "verification_level_full",
+              "result": "pass",
+              "detail": "verificationLevel {\"kind\":\"Full\"}"
+            },
+            {
+              "id": "feed_id_exact",
+              "result": "pass",
+              "detail": "account feedId ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d"
+            },
+            {
+              "id": "exponent_matches",
+              "result": "pass",
+              "detail": "exponent -8, expected -8"
+            },
+            {
+              "id": "price_positive",
+              "result": "pass",
+              "detail": "price 5889000100"
+            },
+            {
+              "id": "publish_time_not_future",
+              "result": "pass",
+              "detail": "publishTime 1796534837, observedAt 1796534841 (+15s skew)"
+            },
+            {
+              "id": "within_observation_window",
+              "result": "pass",
+              "detail": "publishTime 1796534837 ∈ [1796534820, 1796534940]"
+            },
+            {
+              "id": "within_staleness",
+              "result": "pass",
+              "detail": "observedAt − publishTime = 4s, max 120s"
+            },
+            {
+              "id": "confidence_within_bps",
+              "result": "pass",
+              "detail": "conf×10000 = 20321200000 vs price×maxBps = 588900010000"
+            },
+            {
+              "id": "outcome",
+              "result": "pass",
+              "detail": "price 5889000100e-8 GT 5852000000e-8 → YES"
+            }
+          ],
+          "observation": {
+            "writeAuthority": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+            "verificationLevel": {
+              "kind": "Full"
+            },
+            "feedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+            "price": "5889000100",
+            "conf": "2032120",
+            "exponent": -8,
+            "publishTime": "1796534837",
+            "prevPublishTime": "1796534836",
+            "emaPrice": "5881339600",
+            "emaConf": "2133186",
+            "postedSlot": "529997918"
+          },
+          "comparison": {
+            "comparator": "GT",
+            "price": "5889000100",
+            "priceExponent": -8,
+            "threshold": "5852000000",
+            "thresholdExponent": -8,
+            "holds": true
+          }
+        }
+      },
+      "settlement": {
+        "side": "yes",
+        "signature": "3bP76GDV82NmUapntsfLg39VTcvbj3kYaE1qtviN6BCQ5Cu28ZeHus7t7QMuTTgUPTQ9JZApU7iEc6YzrJpBRBvP",
+        "submittedAt": "2026-12-06T05:32:30.014Z",
+        "lastValidBlockHeight": 517052794,
+        "confirmedAt": "2026-12-06T05:32:32.818Z",
+        "confirmedSlot": 529999209,
+        "onChain": {
+          "resolved": true,
+          "winningSide": 1,
+          "verifiedAt": "2026-12-06T05:32:33.131Z"
+        },
+        "error": null
+      }
+    },
+    "246744782914617": {
+      "marketId": "246744782914617",
+      "marketPda": "jPALbPauvYdVjkXw25NfaZ7kofELb8ENmdmDo3VeQ3r",
+      "rulesHash": "f1636b0a0e127c3c306beee4b055cbf779c54616ab579d51e4b6bf81401909d1",
+      "stage": "evidence_rejected",
+      "updatedAt": "2026-12-08T13:24:15.181Z",
+      "history": [
+        {
+          "stage": "pending_evidence",
+          "at": "2026-12-06T05:32:35.026Z",
+          "note": "record created"
+        },
+        {
+          "stage": "evidence_rejected",
+          "at": "2026-12-06T05:32:35.026Z",
+          "note": "after_window"
+        }
+      ],
+      "attempts": 2,
+      "lastAttempt": {
+        "at": "2026-12-08T13:24:15.181Z",
+        "snapshot": {
+          "source": "pyth_receiver_onchain",
+          "feedKey": "SOL_USD",
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+          "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+          "dataBase64": "IvEjY51+9M1gMUcENA3t3zcf1CRyFI8kjp0abRpesqw6zYt/1dayQwHvDYtv2izrpB2hXUCV0do5Kg0vjtDGx7wPTPrIwoC1bV2zK2QBAAAAA7YdAAAAAAD4////7QQYawAAAADsBBhrAAAAAHyIFmYBAAAA7oYTAAAAAADU66MfAAAAAAA=",
+          "slot": 530836497,
+          "observedAt": 1796736254,
+          "observedAtSource": "block_time",
+          "serverClock": 1796736254
+        },
+        "result": {
+          "window": {
+            "start": "1796534520",
+            "end": "1796534640"
+          },
+          "evaluatedAt": 1796736255,
+          "status": "evidence_rejected",
+          "outcome": null,
+          "rejectionReason": "after_window",
+          "checks": [
+            {
+              "id": "not_duplicate",
+              "result": "pass",
+              "detail": "prior stage \"evidence_rejected\" accepts new evidence"
+            },
+            {
+              "id": "evidence_present",
+              "result": "pass",
+              "detail": "snapshot of 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE at slot 530836497"
+            },
+            {
+              "id": "feed_matches_rules",
+              "result": "pass",
+              "detail": "snapshot feed SOL_USD, rules asset SOL_USD"
+            },
+            {
+              "id": "account_matches_rules",
+              "result": "pass",
+              "detail": "snapshot 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, rules 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE, verified 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+            },
+            {
+              "id": "owner_is_pyth_receiver",
+              "result": "pass",
+              "detail": "owner rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+            },
+            {
+              "id": "decodable_price_update_v2",
+              "result": "pass",
+              "detail": "PriceUpdateV2 decoded"
+            },
+            {
+              "id": "verification_level_full",
+              "result": "pass",
+              "detail": "verificationLevel {\"kind\":\"Full\"}"
+            },
+            {
+              "id": "feed_id_exact",
+              "result": "pass",
+              "detail": "account feedId ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d"
+            },
+            {
+              "id": "exponent_matches",
+              "result": "pass",
+              "detail": "exponent -8, expected -8"
+            },
+            {
+              "id": "price_positive",
+              "result": "pass",
+              "detail": "price 5975552861"
+            },
+            {
+              "id": "publish_time_not_future",
+              "result": "pass",
+              "detail": "publishTime 1796736237, observedAt 1796736254 (+15s skew)"
+            },
+            {
+              "id": "within_observation_window",
+              "result": "fail",
+              "detail": "publishTime 1796736237 > [1796534520, 1796534640]"
+            },
+            {
+              "id": "within_staleness",
+              "result": "pass",
+              "detail": "observedAt − publishTime = 17s, max 120s"
+            },
+            {
+              "id": "confidence_within_bps",
+              "result": "pass",
+              "detail": "conf×10000 = 19471390000 vs price×maxBps = 597555286100"
+            }
+          ],
+          "observation": {
+            "writeAuthority": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+            "verificationLevel": {
+              "kind": "Full"
+            },
+            "feedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+            "price": "5975552861",
+            "conf": "1947139",
+            "exponent": -8,
+            "publishTime": "1796736237",
+            "prevPublishTime": "1796736236",
+            "emaPrice": "6007720060",
+            "emaConf": "1279726",
+            "postedSlot": "530836436"
+          },
+          "comparison": null
+        }
+      },
+      "evidence": null,
+      "settlement": null
+    },
+    "158585846922839": {
+      "marketId": "158585846922839",
+      "marketPda": "GjKza9CL5p5bLNzjHgxGoj5GDcGgcL8nKRLZ3qKMhPyt",
+      "rulesHash": "f30380b9de538ffe6a4e8d57ebe6a00822f77cc3749bda5dc3e0b221e80ec649",
+      "stage": "pending_evidence",
+      "updatedAt": "2026-12-06T05:34:25.929Z",
+      "history": [
+        {
+          "stage": "pending_evidence",
+          "at": "2026-12-06T05:34:25.929Z",
+          "note": "record created"
+        }
+      ],
+      "attempts": 1,
+      "lastAttempt": {
+        "at": "2026-12-06T05:34:25.929Z",
+        "snapshot": {
+          "source": "pyth_receiver_onchain",
+          "feedKey": "BTC_USD",
+          "account": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
+          "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+          "dataBase64": "IvEjY51+9M01pwwRFi+/Wg5/fS+W4Z+XsCJGoVaH7mcnlIl0SOZY3gHmLfbItKhf4aZ9tE3BLeXbMw96xmty3GWK/t8PSkFbQxiL69v/AwAA6EOhpQAAAAD4////j/MUawAAAACO8xRrAAAAALDeJ8cABAAAtXxRtAAAAABAJpcfAAAAAAA=",
+          "slot": 529999680,
+          "observedAt": 1796535265,
+          "observedAtSource": "block_time",
+          "serverClock": 1796535265
+        },
+        "result": {
+          "window": {
+            "start": "1797141600",
+            "end": "1797141900"
+          },
+          "evaluatedAt": 1796535265,
+          "status": "pending_evidence",
+          "outcome": null,
+          "rejectionReason": "before_window",
+          "checks": [
+            {
+              "id": "not_duplicate",
+              "result": "pass",
+              "detail": "no prior evidence"
+            },
+            {
+              "id": "evidence_present",
+              "result": "pass",
+              "detail": "snapshot of 4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo at slot 529999680"
+            },
+            {
+              "id": "feed_matches_rules",
+              "result": "pass",
+              "detail": "snapshot feed BTC_USD, rules asset BTC_USD"
+            },
+            {
+              "id": "account_matches_rules",
+              "result": "pass",
+              "detail": "snapshot 4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo, rules 4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo, verified 4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo"
+            },
+            {
+              "id": "owner_is_pyth_receiver",
+              "result": "pass",
+              "detail": "owner rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+            },
+            {
+              "id": "decodable_price_update_v2",
+              "result": "pass",
+              "detail": "PriceUpdateV2 decoded"
+            },
+            {
+              "id": "verification_level_full",
+              "result": "pass",
+              "detail": "verificationLevel {\"kind\":\"Full\"}"
+            },
+            {
+              "id": "feed_id_exact",
+              "result": "pass",
+              "detail": "account feedId e62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43"
+            },
+            {
+              "id": "exponent_matches",
+              "result": "pass",
+              "detail": "exponent -8, expected -8"
+            },
+            {
+              "id": "price_positive",
+              "result": "pass",
+              "detail": "price 4397441190680"
+            },
+            {
+              "id": "publish_time_not_future",
+              "result": "pass",
+              "detail": "publishTime 1796535183, observedAt 1796535265 (+15s skew)"
+            },
+            {
+              "id": "within_observation_window",
+              "result": "fail",
+              "detail": "publishTime 1796535183 < [1797141600, 1797141900]"
+            },
+            {
+              "id": "within_staleness",
+              "result": "pass",
+              "detail": "observedAt − publishTime = 82s, max 120s"
+            },
+            {
+              "id": "confidence_within_bps",
+              "result": "pass",
+              "detail": "conf×10000 = 27788093200000 vs price×maxBps = 439744119068000"
+            }
+          ],
+          "observation": {
+            "writeAuthority": "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo",
+            "verificationLevel": {
+              "kind": "Full"
+            },
+            "feedId": "e62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+            "price": "4397441190680",
+            "conf": "2778809320",
+            "exponent": -8,
+            "publishTime": "1796535183",
+            "prevPublishTime": "1796535182",
+            "emaPrice": "4401387790000",
+            "emaConf": "3025239221",
+            "postedSlot": "529999424"
+          },
+          "comparison": null
+        }
+      },
+      "evidence": null,
+      "settlement": null
+    }
+  }
+}

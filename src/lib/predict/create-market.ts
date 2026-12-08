@@ -46,8 +46,9 @@ export async function createOracleMarket(client: PmAmmClient, input: CreateOracl
   const nameBytes = new TextEncoder().encode(input.name).length;
   if (nameBytes < 1 || nameBytes > MAX_MARKET_NAME_BYTES) throw new RangeError(`market name must be 1..64 bytes (got ${nameBytes})`);
   const now = Math.floor(Date.now() / 1000);
-  if (!Number.isInteger(input.endTs) || input.endTs - now < MIN_MARKET_DURATION_SECS + 30) {
-    throw new RangeError(`endTs must be ≥ ${MIN_MARKET_DURATION_SECS + 30}s in the future (got ${input.endTs - now}s)`);
+  // +15 s margin for the tx to land before the program checks end_ts − now ≥ 300.
+  if (!Number.isInteger(input.endTs) || input.endTs - now < MIN_MARKET_DURATION_SECS + 15) {
+    throw new RangeError(`endTs must be ≥ ${MIN_MARKET_DURATION_SECS + 15}s in the future (got ${input.endTs - now}s)`);
   }
   if (!Number.isInteger(input.initialPriceBps) || input.initialPriceBps < 100 || input.initialPriceBps > 9_900) {
     throw new RangeError("initialPriceBps must be an integer in 100..9900");

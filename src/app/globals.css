@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* surfaces: dark navy / charcoal */
+  --color-ink-950: #070b14;
+  --color-ink-900: #0b1220;
+  --color-ink-850: #0f1729;
+  --color-ink-800: #141d33;
+  --color-line: #1e2a44;
+  --color-line-strong: #2a3a5c;
+  --color-fg: #e6ebf5;
+  --color-muted: #8a97b2;
+  --color-faint: #5b6784;
+
+  /* restrained accents */
+  --color-accent: #8b5cf6; /* purple */
+  --color-electric: #38bdf8; /* electric blue */
+
+  /* semantic states */
+  --color-ok: #22c55e; /* verified / claimable / YES */
+  --color-warn: #f59e0b; /* pending */
+  --color-bad: #ef4444; /* rejected / error */
+  --color-no: #f472b6; /* NO side (distinct from error red) */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
 }

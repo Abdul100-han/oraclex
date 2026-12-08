@@ -49,3 +49,7 @@ next-env.d.ts
 *keypair*.json
 *.secret.json
 .env.local
+
+# ORACLEX runtime state that should not be committed
+data/oraclex-gas-grants.json
+data/*.tmp-*

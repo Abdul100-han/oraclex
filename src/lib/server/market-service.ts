@@ -11,7 +11,25 @@ import "server-only";
 
 import { FEED_LIST } from "@/config/feeds";
 import { assertDevnetConnection, createDevnetContext, createReadOnlyPredictClient } from "@/lib/predict/client";
-import { buildMarketView, fetchLiveMarkets, findRegistryEntry, loadRegistry, type MarketView } from "@/lib/predict/markets";
+import { evaluateEvidence, type LifecycleStage } from "@/lib/oracle/engine";
+import { buildMarketView, engineRulesFrom, fetchLiveMarkets, findRegistryEntry, loadRegistry, type MarketView, type RegistryEntry } from "@/lib/predict/markets";
+import { getResolution } from "@/lib/predict/settlement";
+
+export type MarketViewWithStage = MarketView & {
+  resolutionStage: LifecycleStage;
+  settlementSignature: string | null;
+  mints: { yes: string; no: string };
+  question: string;
+};
+
+/** Persisted lifecycle stage, or the engine's no-evidence classification (pending vs. elapsed). */
+function withStage(entry: RegistryEntry, view: MarketView): MarketViewWithStage {
+  const rec = getResolution(entry.id);
+  const extra = { mints: { yes: entry.yesMint, no: entry.noMint }, question: entry.rules.question };
+  if (rec) return { ...view, ...extra, resolutionStage: rec.stage, settlementSignature: rec.settlement?.signature ?? null };
+  const r = evaluateEvidence({ rules: engineRulesFrom(entry.rules), snapshot: null, evaluatedAt: Math.floor(Date.now() / 1000) });
+  return { ...view, ...extra, resolutionStage: r.status === "evidence_rejected" ? "evidence_rejected" : "pending_evidence", settlementSignature: null };
+}
 
 const TTL_MS = 10_000;
 
@@ -61,24 +79,24 @@ export async function getHealth() {
   });
 }
 
-export async function getMarketViews(): Promise<MarketView[]> {
+export async function getMarketViews(): Promise<MarketViewWithStage[]> {
   return cached("markets", async () => {
     const registry = loadRegistry();
     if (registry.markets.length === 0) return [];
     const client = createReadOnlyPredictClient(getCtx());
     const live = await fetchLiveMarkets(client, registry.markets);
     const now = Math.floor(Date.now() / 1000);
-    return registry.markets.map((e, i) => buildMarketView(e, live[i], now));
+    return registry.markets.map((e, i) => withStage(e, buildMarketView(e, live[i], now)));
   });
 }
 
 /** `id` may be the numeric marketId or the market PDA. Returns null if not an ORACLEX market. */
-export async function getMarketView(id: string): Promise<MarketView | null> {
+export async function getMarketView(id: string): Promise<MarketViewWithStage | null> {
   const entry = findRegistryEntry(loadRegistry(), id);
   if (!entry) return null;
   return cached(`market:${entry.id}`, async () => {
     const client = createReadOnlyPredictClient(getCtx());
     const [live] = await fetchLiveMarkets(client, [entry]);
-    return buildMarketView(entry, live);
+    return withStage(entry, buildMarketView(entry, live));
   });
 }

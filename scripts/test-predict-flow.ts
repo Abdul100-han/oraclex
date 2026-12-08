@@ -37,7 +37,7 @@ import { assertDevnetConnection, createDevnetContext, createSigningPredictClient
 import { createOracleMarket } from "../src/lib/predict/create-market";
 import { appendRegistryEntry, buildMarketView, type Comparator, fetchLiveMarkets, type RegistryEntry } from "../src/lib/predict/markets";
 import { formatMicro, microUsdc, quoteBuy } from "../src/lib/predict/quotes";
-import { readPushPrices } from "../src/lib/pyth/price-update";
+import { readPushPrices } from "../src/lib/oracle/pyth";
 import { ensureBurnerFunded, getBurnerBalances, loadOrCreateBurner, memoryStorage } from "../src/lib/wallet/burner";
 
 const ROOT = path.resolve(__dirname, "..");
