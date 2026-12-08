@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // API routes read the ORACLEX market registry from disk at request time.
+  // API routes read the market registry + resolution evidence store from disk
+  // at request time; ship both with every serverless function.
   outputFileTracingIncludes: {
-    "/api/**": ["./data/oraclex-markets.json"],
+    "/api/**": ["./data/oraclex-markets.json", "./data/oraclex-resolutions.json"],
   },
   cacheComponents: true,
   partialPrefetching: true,

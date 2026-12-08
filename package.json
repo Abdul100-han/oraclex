@@ -11,7 +11,8 @@
     "recon": "tsx scripts/recon-verify.ts",
     "test:predict": "tsx scripts/test-predict-flow.ts",
     "test:oracle": "tsx scripts/test-oracle-engine.ts",
-    "test:resolution": "tsx scripts/test-resolution.ts"
+    "test:resolution": "tsx scripts/test-resolution.ts",
+    "seed:demo": "tsx scripts/seed-demo-market.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",

@@ -115,6 +115,35 @@
         "maxConfidenceBps": 100
       },
       "rulesHash": "e6e537a5ff16a2de1c8d9c47cf400cdbf7a727ac8f888ef364156a5cbeea4d55"
+    },
+    {
+      "id": "254594681018690",
+      "marketPda": "ByaFbcdPVLcrUPA9D34ovn8uSfV3W7UvrdqqcaEPQyqN",
+      "marketId": "254594681018690",
+      "yesMint": "Hj5mMKLwcnvrLmvuhPawToxCMH1udExTuzKZLuh4HMPu",
+      "noMint": "2MLohzZTxHNcZMRLxELh4PyvvWgPxaYxyh5fWooxwXDo",
+      "vault": "775jZxQv2CzFDQcCGkjXgerN3zDaja7R8X4g6sEf722d",
+      "authority": "2Z9A7erxBNcFPCRBv3LheYpPnfU6y3bDnfiaeUujY2Kc",
+      "onChainName": "OX SOL/USD > $58.94 @ 2026-12-09T16:00Z",
+      "initialPriceBps": 5000,
+      "seedLiquidityMicroUsdc": "50000000",
+      "createdAt": "2026-12-08T15:35:12.620Z",
+      "createTx": "5A13suppX2uo9zUv4TgdyRHW5ubJh1r5sUjx5nwY4nqJWqpK6FFJvHz4HP7bTQz6qS75QoJXxw4SUmG9gwT2yYCQ",
+      "rules": {
+        "question": "Will Pyth SOL/USD be > $58.94 at 2026-12-09T16:00Z?",
+        "asset": "SOL_USD",
+        "feedId": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+        "priceAccount": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+        "exponent": -8,
+        "targetTimestamp": 1796832000,
+        "observationWindowSeconds": 120,
+        "preWindowSeconds": 0,
+        "comparator": "gt",
+        "thresholdPriceScaled": "5894000000",
+        "maxStalenessSeconds": 120,
+        "maxConfidenceBps": 100
+      },
+      "rulesHash": "2e7263836db11fdbab23b6d23f872bc4c997c84bdec1f9d93e9724fe5736cb33"
     }
   ]
 }
